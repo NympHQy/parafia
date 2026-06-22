@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parafia pw. Najświętszego Serca Jezusa w Wiernej</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17110F;
+      --ink-2: #221813;
+      --crimson: #9E2B25;
+      --crimson-deep: #751B19;
+      --gold: #C9A24B;
+      --gold-soft: #E2CB8C;
+      --parchment: #F2EADA;
+      --parchment-2: #FBF6EC;
+      --stone: #6B5E4E;
+      --stone-2: #8C7E6B;
+      --bone: #EDE6D6;
+      --line: rgba(107, 94, 78, .22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--parchment-2);
+      color: #2A211A;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 19px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: .005em
+    }
+
+    .eyebrow {
+      font-family: "Inter", sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    a {
+      color: inherit
+    }
+
+    img {
+      max-width: 100%
+    }
+
+    /* ---------- DEMO RIBBON ---------- */
+    .demo-bar {
+      background: var(--ink);
+      color: var(--bone);
+      font-family: "Inter", sans-serif;
+      font-size: .74rem;
+      letter-spacing: .04em;
+      text-align: center;
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(201, 162, 75, .35);
+    }
+
+    .demo-bar b {
+      color: var(--gold-soft);
+      font-weight: 600
+    }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 246, 236, .92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none
+    }
+
+    .brand .mark {
+      width: 34px;
+      height: 34px;
+      flex: none
+    }
+
+    .brand b {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--ink)
+    }
+
+    .brand span {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-size: .6rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--stone-2)
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      font-family: "Inter", sans-serif;
+      font-size: .82rem;
+      font-weight: 500
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--stone);
+      transition: color .2s
+    }
+
+    .nav-links a:hover {
+      color: var(--crimson)
+    }
+
+    .nav-toggle {
+      display: none
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 90% at 50% -10%, #3a2018 0%, var(--ink) 55%, #100b09 100%);
+      color: var(--bone);
+      padding: 96px 28px 110px;
+      text-align: center;
+    }
+
+    .hero .rays {
+      position: absolute;
+      inset: 0;
+      opacity: .5;
+      pointer-events: none
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 880px;
+      margin: 0 auto;
+      z-index: 2
+    }
+
+    .hero .heart {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 26px;
+      display: block;
+      filter: drop-shadow(0 6px 24px rgba(158, 43, 37, .5))
+    }
+
+    .hero .eyebrow {
+      color: var(--gold-soft);
+      margin-bottom: 22px
+    }
+
+    .hero h1 {
+      font-size: clamp(2.7rem, 7vw, 5.2rem);
+      font-weight: 500;
+      color: #FBF3E4;
+      line-height: 1.0;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-soft);
+      display: block;
+      font-weight: 500
+    }
+
+    .hero .place {
+      margin-top: 24px;
+      font-size: 1.25rem;
+      color: rgba(237, 230, 214, .8);
+      font-style: italic;
+    }
+
+    .hero-facts {
+      margin-top: 46px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      border-top: 1px solid rgba(201, 162, 75, .28);
+      border-bottom: 1px solid rgba(201, 162, 75, .28);
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-facts div {
+      padding: 20px 30px;
+      flex: 1;
+      min-width: 140px
+    }
+
+    .hero-facts div+div {
+      border-left: 1px solid rgba(201, 162, 75, .2)
+    }
+
+    .hero-facts b {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem;
+      color: var(--gold-soft);
+      font-weight: 600
+    }
+
+    .hero-facts span {
+      font-family: "Inter", sans-serif;
+      font-size: .66rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(237, 230, 214, .6)
+    }
+
+    /* ---------- SECTION SCAFFOLD ---------- */
+    section {
+      padding: 84px 28px
+    }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto
+    }
+
+    .narrow {
+      max-width: 760px;
+      margin: 0 auto
+    }
+
+    .sec-head {
+      margin-bottom: 46px
+    }
+
+    .sec-head h2 {
+      font-size: clamp(2rem, 4.4vw, 3rem);
+      color: var(--ink);
+      margin-top: 8px
+    }
+
+    .sec-head p {
+      color: var(--stone);
+      max-width: 560px;
+      margin-top: 14px;
+      font-size: 1.08rem
+    }
+
+    /* ---------- MASS / SCHEDULE ---------- */
+    .masses {
+      background: var(--parchment)
+    }
+
+    .mass-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 30px
+    }
+
+    .card {
+      background: var(--parchment-2);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 34px 34px 30px;
+    }
+
+    .card h3 {
+      font-size: 1.7rem;
+      color: var(--crimson-deep);
+      margin-bottom: 6px
+    }
+
+    .card .sub {
+      font-family: "Inter", sans-serif;
+      font-size: .66rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--stone-2);
+      margin-bottom: 22px
+    }
+
+    .mass-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 12px 0;
+      border-top: 1px dotted var(--line)
+    }
+
+    .mass-row:first-of-type {
+      border-top: none
+    }
+
+    .mass-row .day {
+      font-size: 1.12rem;
+      color: var(--ink)
+    }
+
+    .mass-row .day small {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-size: .64rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--stone-2)
+    }
+
+    .mass-row .time {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.5rem;
+      color: var(--crimson);
+      font-weight: 600;
+      white-space: nowrap;
+      text-align: right
+    }
+
+    @media(max-width:560px) {
+      .mass-row .time {
+        white-space: normal;
+        font-size: 1.3rem
+      }
+    }
+
+    .conf-list {
+      list-style: none
+    }
+
+    .conf-list li {
+      padding: 11px 0;
+      border-top: 1px dotted var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 14px
+    }
+
+    .conf-list li:first-child {
+      border-top: none
+    }
+
+    .conf-list b {
+      color: var(--ink);
+      font-weight: 500
+    }
+
+    .conf-list span {
+      color: var(--stone);
+      text-align: right;
+      font-size: .96rem
+    }
+
+    /* ---------- INTENTIONS ---------- */
+    .intencje {
+      background: var(--parchment-2)
+    }
+
+    .int-table {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--parchment-2)
+    }
+
+    .int-day {
+      border-top: 1px solid var(--line)
+    }
+
+    .int-day:first-child {
+      border-top: none
+    }
+
+    .int-day-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 20px 30px 8px;
+      background: var(--parchment);
+    }
+
+    .int-day-head b {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.5rem;
+      color: var(--crimson-deep);
+      font-weight: 600
+    }
+
+    .int-day-head span {
+      font-family: "Inter", sans-serif;
+      font-size: .66rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--stone-2)
+    }
+
+    .int-row {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 20px;
+      padding: 13px 30px;
+      border-top: 1px dotted var(--line);
+      align-items: baseline
+    }
+
+    .int-row .hr {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.35rem;
+      color: var(--crimson);
+      font-weight: 600
+    }
+
+    .int-row .desc {
+      color: var(--ink);
+      font-size: 1.04rem
+    }
+
+    .int-row .desc em {
+      color: var(--stone);
+      font-style: italic
+    }
+
+    .int-note {
+      margin-top: 24px;
+      font-family: "Inter", sans-serif;
+      font-size: .86rem;
+      color: var(--stone-2);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start
+    }
+
+    .int-note svg {
+      flex: none;
+      color: var(--crimson);
+      margin-top: 2px
+    }
+
+    /* ---------- ANNOUNCEMENTS ---------- */
+    .news-list {
+      display: grid;
+      gap: 2px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
+      padding: 26px 30px;
+      background: var(--parchment-2);
+      align-items: start
+    }
+
+    .news-item .date {
+      font-family: "Inter", sans-serif
+    }
+
+    .news-item .date b {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.1rem;
+      color: var(--crimson);
+      font-weight: 600;
+      line-height: 1
+    }
+
+    .news-item .date span {
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--stone-2)
+    }
+
+    .news-item h3 {
+      font-size: 1.4rem;
+      color: var(--ink);
+      margin-bottom: 6px;
+      font-weight: 600
+    }
+
+    .news-item p {
+      color: var(--stone);
+      font-size: 1.02rem
+    }
+
+    /* ---------- HISTORY / RIVER ---------- */
+    .history {
+      background: var(--ink);
+      color: var(--bone);
+      position: relative;
+      overflow: hidden
+    }
+
+    .history .sec-head h2 {
+      color: #FBF3E4
+    }
+
+    .history .sec-head p {
+      color: rgba(237, 230, 214, .65)
+    }
+
+    .history .eyebrow {
+      color: var(--gold-soft)
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 30px;
+      padding-left: 46px
+    }
+
+    .river-svg {
+      position: absolute;
+      left: 10px;
+      top: 0;
+      height: 100%;
+      width: 40px;
+      overflow: visible
+    }
+
+    .tl-item {
+      position: relative;
+      padding: 0 0 56px 24px
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 0
+    }
+
+    .tl-node {
+      position: absolute;
+      left: -44px;
+      top: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 4px rgba(201, 162, 75, .12)
+    }
+
+    .tl-item.fire .tl-node {
+      border-color: var(--crimson);
+      background: var(--crimson);
+      box-shadow: 0 0 22px rgba(158, 43, 37, .7)
+    }
+
+    .tl-year {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      color: var(--gold-soft);
+      line-height: 1
+    }
+
+    .tl-item.fire .tl-year {
+      color: #E5736B
+    }
+
+    .tl-item h3 {
+      font-size: 1.45rem;
+      color: #FBF3E4;
+      margin: 6px 0 8px;
+      font-weight: 600
+    }
+
+    .tl-item p {
+      color: rgba(237, 230, 214, .74);
+      font-size: 1.05rem;
+      max-width: 560px
+    }
+
+    /* ---------- ŻEROMSKI / HERITAGE ---------- */
+    .heritage {
+      background: var(--parchment)
+    }
+
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 54px;
+      align-items: center
+    }
+
+    .quote-card {
+      border-left: 3px solid var(--crimson);
+      padding: 6px 0 6px 30px;
+    }
+
+    .quote-card .big {
+      font-size: 2.4rem;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.15;
+      font-family: "Cormorant Garamond", serif
+    }
+
+    .quote-card cite {
+      display: block;
+      margin-top: 18px;
+      font-style: normal;
+      font-family: "Inter", sans-serif;
+      font-size: .74rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--stone-2)
+    }
+
+    .heritage p {
+      color: var(--stone);
+      margin-bottom: 18px;
+      font-size: 1.08rem
+    }
+
+    .heritage p strong {
+      color: var(--crimson-deep);
+      font-weight: 500
+    }
+
+    /* ---------- CLERGY ---------- */
+    .clergy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px
+    }
+
+    .priest {
+      display: flex;
+      gap: 22px;
+      background: var(--parchment-2);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 30px
+    }
+
+    .priest .av {
+      width: 64px;
+      height: 64px;
+      flex: none;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--crimson), var(--crimson-deep));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-soft);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.7rem;
+      font-weight: 600
+    }
+
+    .priest .role {
+      font-family: "Inter", sans-serif;
+      font-size: .66rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 3px
+    }
+
+    .priest h3 {
+      font-size: 1.55rem;
+      color: var(--ink);
+      margin-bottom: 8px
+    }
+
+    .priest dl {
+      font-size: .96rem;
+      color: var(--stone);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3px 12px
+    }
+
+    .priest dt {
+      font-family: "Inter", sans-serif;
+      font-size: .66rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--stone-2);
+      padding-top: 3px
+    }
+
+    /* ---------- SUB INFO (kaplica / dom) ---------- */
+    .info-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      margin-top: 30px
+    }
+
+    .info-block {
+      background: var(--parchment-2);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 30px
+    }
+
+    .info-block .eyebrow {
+      margin-bottom: 10px;
+      display: block
+    }
+
+    .info-block h3 {
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 10px
+    }
+
+    .info-block p {
+      color: var(--stone);
+      font-size: 1.02rem
+    }
+
+    .info-block .tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-family: "Inter", sans-serif;
+      font-size: .8rem;
+      color: var(--crimson-deep)
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact {
+      background: var(--ink);
+      color: var(--bone)
+    }
+
+    .contact .wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 54px;
+      align-items: start
+    }
+
+    .contact .eyebrow {
+      color: var(--gold-soft)
+    }
+
+    .contact h2 {
+      color: #FBF3E4;
+      font-size: clamp(2rem, 4.4vw, 3rem);
+      margin: 8px 0 26px
+    }
+
+    .contact-line {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid rgba(201, 162, 75, .18);
+      align-items: flex-start
+    }
+
+    .contact-line:first-of-type {
+      border-top: none
+    }
+
+    .contact-line .ic {
+      color: var(--gold);
+      flex: none;
+      margin-top: 3px
+    }
+
+    .contact-line b {
+      color: #FBF3E4;
+      font-weight: 500;
+      display: block
+    }
+
+    .contact-line span {
+      color: rgba(237, 230, 214, .7);
+      font-size: 1rem
+    }
+
+    .feast {
+      background: linear-gradient(160deg, var(--crimson-deep), #5a1513);
+      border-radius: 6px;
+      padding: 34px;
+      border: 1px solid rgba(201, 162, 75, .3)
+    }
+
+    .feast .eyebrow {
+      color: var(--gold-soft)
+    }
+
+    .feast h3 {
+      font-size: 2rem;
+      color: #FBF3E4;
+      margin: 10px 0 6px;
+      font-weight: 600
+    }
+
+    .feast p {
+      color: rgba(237, 230, 214, .82);
+      font-size: 1.05rem
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #0F0B09;
+      color: rgba(237, 230, 214, .55);
+      padding: 46px 28px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-size: .8rem;
+      line-height: 1.8
+    }
+
+    footer .heart-mini {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 16px;
+      display: block;
+      opacity: .85
+    }
+
+    footer a {
+      color: var(--gold-soft);
+      text-decoration: none
+    }
+
+    footer .disc {
+      margin-top: 18px;
+      font-size: .72rem;
+      color: rgba(237, 230, 214, .35);
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media(max-width:820px) {
+      body {
+        font-size: 18px
+      }
+
+      .nav-links {
+        display: none
+      }
+
+      .mass-grid,
+      .heritage-grid,
+      .clergy-grid,
+      .info-cols,
+      .contact .wrap {
+        grid-template-columns: 1fr;
+        gap: 30px
+      }
+
+      .news-item {
+        grid-template-columns: 1fr;
+        gap: 8px
+      }
+
+      .news-item .date {
+        display: flex;
+        align-items: baseline;
+        gap: 10px
+      }
+
+      .news-item .date b {
+        font-size: 1.5rem
+      }
+
+      .int-row {
+        grid-template-columns: 64px 1fr;
+        gap: 14px;
+        padding: 12px 20px
+      }
+
+      .int-day-head {
+        padding: 16px 20px 6px
+      }
+
+      section {
+        padding: 60px 22px
+      }
+
+      .hero {
+        padding: 70px 22px 80px
+      }
+
+      .hero-facts div {
+        padding: 16px 18px;
+        min-width: 50%
+      }
+
+      .hero-facts div+div {
+        border-left: none
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 2px
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="demo-bar">
+    <b>STRONA DEMONSTRACYJNA</b> · projekt koncepcyjny — porządek Mszy i ogłoszenia to dane przykładowe. Dane
+    historyczne i kontaktowe pochodzą ze strony Diecezji Kieleckiej.
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Strona główna">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 56C18 46 8 37 8 25c0-8 6-14 13-14 5 0 8 3 11 7 3-4 6-7 11-7 7 0 13 6 13 14 0 12-10 21-24 31z"
+            fill="#9E2B25" />
+          <rect x="29.5" y="14" width="5" height="26" rx="1.5" fill="#C9A24B" />
+          <rect x="23" y="22" width="18" height="5" rx="1.5" fill="#C9A24B" />
+          <path d="M32 8c2 4 6 5 6 5s-4 2-6 6c-2-4-6-6-6-6s4-1 6-5z" fill="#E2CB8C" />
+        </svg>
+        <span style="line-height:1.1">
+          <b>Parafia w Wiernej</b>
+          <span>Najświętszego Serca Jezusa</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a href="#msze">Msze Święte</a>
+        <a href="#intencje">Intencje</a>
+        <a href="#ogloszenia">Ogłoszenia</a>
+        <a href="#historia">Historia</a>
+        <a href="#duszpasterze">Duszpasterze</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <svg class="rays" viewBox="0 0 100 100" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="g" cx="50%" cy="8%" r="70%">
+          <stop offset="0%" stop-color="#C9A24B" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#C9A24B" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g stroke="#C9A24B" stroke-opacity="0.10" stroke-width="0.3">
+        <line x1="50" y1="8" x2="0" y2="60" />
+        <line x1="50" y1="8" x2="18" y2="80" />
+        <line x1="50" y1="8" x2="38" y2="92" />
+        <line x1="50" y1="8" x2="62" y2="92" />
+        <line x1="50" y1="8" x2="82" y2="80" />
+        <line x1="50" y1="8" x2="100" y2="60" />
+      </g>
+      <rect width="100" height="100" fill="url(#g)" />
+    </svg>
+    <div class="hero-content">
+      <svg class="heart" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 57C17 46 6 37 6 24 6 15 12 9 20 9c5 0 9 3 12 8 3-5 7-8 12-8 8 0 14 6 14 15 0 13-11 22-26 33z"
+          fill="#9E2B25" stroke="#C9A24B" stroke-width="1.2" />
+        <path d="M32 5c2.5 5 7 6.5 7 6.5s-4.5 2.5-7 7.5c-2.5-5-7-7.5-7-7.5s4.5-1.5 7-6.5z" fill="#E2CB8C" />
+        <rect x="29.3" y="16" width="5.4" height="28" rx="2" fill="#E2CB8C" />
+        <rect x="22" y="25" width="20" height="5.4" rx="2" fill="#E2CB8C" />
+      </svg>
+      <div class="eyebrow">Diecezja Kielecka · Erygowana 1933</div>
+      <h1>Parafia pod wezwaniem<br><em>Najświętszego Serca Jezusa</em></h1>
+      <p class="place">Wierna · Dolina Chęcińska · gmina Piekoszów</p>
+      <div class="hero-facts">
+        <div><b>1933</b><span>Rok erygowania</span></div>
+        <div><b>1992</b><span>Konsekracja kościoła</span></div>
+        <div><b>4 196</b><span>Mieszkańców</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MASS SCHEDULE -->
+  <section class="masses" id="msze">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Porządek nabożeństw</div>
+        <h2>Msze Święte i posługa</h2>
+        <p>Zapraszamy do wspólnej modlitwy. Poniższy porządek ma charakter przykładowy — w prawdziwej parafii aktualne
+          godziny ustala ksiądz proboszcz.</p>
+      </div>
+      <div class="mass-grid">
+        <div class="card">
+          <h3>Msze Święte</h3>
+          <div class="sub">Kościół parafialny w Wiernej</div>
+          <div class="mass-row">
+            <div class="day">Niedziele i święta<small>oraz uroczystości</small></div>
+            <div class="time">8:00 · 10:00 · 12:00 · 15:00</div>
+          </div>
+          <div class="mass-row">
+            <div class="day">Dni powszednie<small>poniedziałek – sobota</small></div>
+            <div class="time">17:00</div>
+          </div>
+          <div class="mass-row">
+            <div class="day">Kaplica w Miedziance<small>pw. św. Barbary</small></div>
+            <div class="time">niedz. 9:30</div>
+          </div>
+          <div class="mass-row">
+            <div class="day">Pierwszy piątek<small>nabożeństwo do NSPJ</small></div>
+            <div class="time">17:00</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Kancelaria i posługi</h3>
+          <div class="sub">Sprawy parafialne</div>
+          <ul class="conf-list">
+            <li><b>Kancelaria parafialna</b><span>po Mszy wieczornej<br>oraz po uzgodnieniu</span></li>
+            <li><b>Spowiedź</b><span>15 min przed każdą Mszą</span></li>
+            <li><b>Adoracja</b><span>I piątek miesiąca</span></li>
+            <li><b>Chrzty</b><span>II i IV niedziela</span></li>
+            <li><b>Odwiedziny chorych</b><span>I piątek, na zgłoszenie</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANNOUNCEMENTS -->
+  <section id="ogloszenia">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Z życia parafii</div>
+        <h2>Ogłoszenia duszpasterskie</h2>
+        <p>Przykładowe wpisy ilustrujące, jak parafia mogłaby informować wiernych o bieżących wydarzeniach.</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="date"><b>27</b><span>Czerwca</span></div>
+          <div>
+            <h3>Odpust parafialny — Najświętszego Serca Pana Jezusa</h3>
+            <p>Suma odpustowa o godz. 11:00. Po Mszy procesja i wspólne spotkanie przy kościele. Serdecznie zapraszamy
+              wszystkie rodziny z czternastu wiosek naszej parafii.</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="date"><b>15</b><span>Czerwca</span></div>
+          <div>
+            <h3>Procesja Bożego Ciała</h3>
+            <p>Wyruszymy po Mszy o godz. 11:00. Prosimy o przygotowanie czterech ołtarzy oraz o udział dzieci
+              pierwszokomunijnych sypiących kwiaty.</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="date"><b>1</b><span>Czerwca</span></div>
+          <div>
+            <h3>Nabożeństwa czerwcowe ku czci NSPJ</h3>
+            <p>Przez cały miesiąc, codziennie po Mszy wieczornej, modlimy się litanią do Najświętszego Serca Pana Jezusa
+              — patrona naszej wspólnoty.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASS INTENTIONS -->
+  <section class="intencje" id="intencje">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Modlitwa za bliskich</div>
+        <h2>Intencje mszalne</h2>
+        <p>Porządek intencji na bieżący tydzień. Intencję można zamówić w kancelarii parafialnej. Poniższe wpisy mają
+          charakter przykładowy.</p>
+      </div>
+      <div class="int-table">
+        <div class="int-day">
+          <div class="int-day-head"><b>Niedziela</b><span>22 czerwca · XII Niedziela zwykła</span></div>
+          <div class="int-row">
+            <div class="hr">8:00</div>
+            <div class="desc">Za parafian i dobrodziejów naszej wspólnoty</div>
+          </div>
+          <div class="int-row">
+            <div class="hr">10:00</div>
+            <div class="desc">† Stanisława i Józefa Kowalskich <em>— od córki z rodziną</em></div>
+          </div>
+          <div class="int-row">
+            <div class="hr">12:00</div>
+            <div class="desc">W intencji Marii w 80. rocznicę urodzin, o zdrowie i Boże błogosławieństwo</div>
+          </div>
+          <div class="int-row">
+            <div class="hr">15:00</div>
+            <div class="desc">† Wincentego Nowaka <em>— w 5. rocznicę śmierci</em></div>
+          </div>
+        </div>
+        <div class="int-day">
+          <div class="int-day-head"><b>Poniedziałek</b><span>23 czerwca · Dzień powszedni</span></div>
+          <div class="int-row">
+            <div class="hr">17:00</div>
+            <div class="desc">† Z rodziny Gorajów <em>— od sąsiadów</em></div>
+          </div>
+        </div>
+        <div class="int-day">
+          <div class="int-day-head"><b>Wtorek</b><span>24 czerwca · Narodzenie św. Jana Chrzciciela</span></div>
+          <div class="int-row">
+            <div class="hr">17:00</div>
+            <div class="desc">O dary Ducha Świętego dla młodzieży przed wakacjami</div>
+          </div>
+        </div>
+        <div class="int-day">
+          <div class="int-day-head"><b>Środa</b><span>25 czerwca · Dzień powszedni</span></div>
+          <div class="int-row">
+            <div class="hr">17:00</div>
+            <div class="desc">† Heleny Wójcik <em>— od uczestników pogrzebu</em></div>
+          </div>
+        </div>
+        <div class="int-day">
+          <div class="int-day-head"><b>Czwartek</b><span>26 czerwca · Dzień powszedni</span></div>
+          <div class="int-row">
+            <div class="hr">17:00</div>
+            <div class="desc">Dziękczynna za otrzymane łaski, z prośbą o dalszą opiekę</div>
+          </div>
+        </div>
+        <div class="int-day">
+          <div class="int-day-head"><b>Piątek</b><span>27 czerwca · <strong style="color:var(--crimson)">Odpust —
+                Najświętszego Serca Pana Jezusa</strong></span></div>
+          <div class="int-row">
+            <div class="hr">11:00</div>
+            <div class="desc">Suma odpustowa w intencji parafii ku czci Najświętszego Serca Pana Jezusa</div>
+          </div>
+          <div class="int-row">
+            <div class="hr">17:00</div>
+            <div class="desc">† Józefa i Marii Lis <em>— od dzieci</em></div>
+          </div>
+        </div>
+        <div class="int-day">
+          <div class="int-day-head"><b>Sobota</b><span>28 czerwca · Dzień powszedni</span></div>
+          <div class="int-row">
+            <div class="hr">17:00</div>
+            <div class="desc">W intencji nowożeńców Anny i Pawła, o Boże błogosławieństwo na nowej drodze życia</div>
+          </div>
+        </div>
+      </div>
+      <div class="int-note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8h.01M11 12h1v4h1" />
+        </svg>
+        <span>Intencje przyjmujemy w kancelarii parafialnej po Mszy wieczornej. † oznacza intencję za zmarłych.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY / RIVER TIMELINE -->
+  <section class="history" id="historia">
+    <div class="wrap">
+      <div class="sec-head narrow" style="text-align:center;margin-left:auto;margin-right:auto">
+        <div class="eyebrow">Rys historyczny</div>
+        <h2>Nad Wierną Rzeką</h2>
+        <p style="margin-left:auto;margin-right:auto">Dzieje wspólnoty, która swój kościół — jak zapisano w kronice —
+          „budowała jak rodzinny dom".</p>
+      </div>
+      <div class="timeline">
+        <svg class="river-svg" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M20 0 C8 12, 32 22, 20 34 C8 46, 32 56, 20 68 C8 80, 30 90, 20 100" fill="none" stroke="#C9A24B"
+            stroke-opacity="0.45" stroke-width="1.4" />
+        </svg>
+        <div class="tl-item">
+          <span class="tl-node"></span>
+          <div class="tl-year">1933</div>
+          <h3>Erygowanie parafii</h3>
+          <p>16 października bp Augustyn Łosiński powołał parafię w Wiernej, wydzielając ją z parafii Piekoszów,
+            Małogoszcz, Łopuszno i Chęciny. Pierwszy, drewniany kościół nabyto od ks. Aleksandra Jankowskiego z Łopuszna
+            za sumę czterech tysięcy złotych.</p>
+        </div>
+        <div class="tl-item fire">
+          <span class="tl-node"></span>
+          <div class="tl-year">1978</div>
+          <h3>Pożar drewnianego kościoła</h3>
+          <p>W drugi dzień Świąt Bożego Narodzenia świątynię strawił ogień. Ocalała jedynie dzwonnica. Już na początku
+            1979 roku parafianie rozpoczęli starania o pozwolenie na budowę nowego kościoła.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-node"></span>
+          <div class="tl-year">1985</div>
+          <h3>Droga krzyżowa od parafian</h3>
+          <p>Wierni z czternastu wiosek ufundowali drogę krzyżową, którą własnymi rękami wykonali miejscowi stolarze —
+            świadectwo ofiarności całej wspólnoty.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-node"></span>
+          <div class="tl-year">1992</div>
+          <h3>Konsekracja nowej świątyni</h3>
+          <p>26 czerwca bp Jan Gurda konsekrował nowy kościół. Na dzwonnicy zawisły dwa stare i dwa nowe dzwony z
+            Ludwisarni Taciszów — jeden jako dziękczynienie za 25 lat pontyfikatu Papieża Polaka, drugi za 70 lat
+            istnienia parafii.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERITAGE / ŻEROMSKI + DOM SAMOTNEJ MATKI -->
+  <section class="heritage">
+    <div class="wrap">
+      <div class="heritage-grid">
+        <div class="quote-card">
+          <div class="big">„Wierna Rzeka"</div>
+          <p style="margin-top:18px">Nazwa miejscowości pochodzi od rzeki Wiernej — tej samej, która stała się tytułem i
+            miejscem akcji powieści <strong>Stefana Żeromskiego</strong>. To ziemia ściśle związana z rodziną pisarza:
+            we wsi Ruda Zajączkowska, w dworze z folwarkiem, do 1858 roku gospodarował jego ojciec, Wincenty Żeromski.
+          </p>
+          <cite>Czy wiesz, że… · dziedzictwo literackie parafii</cite>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:14px">Dzieło miłosierdzia</div>
+          <h2 style="font-size:2.2rem;color:var(--ink);margin-bottom:18px">Dom Samotnej Matki</h2>
+          <p>Parafia w Wiernej znana jest z <strong>Domu Samotnej Matki</strong>, zorganizowanego w 1989 roku w budynku
+            starej plebanii z inicjatywy ks. prof. Jana Śledzianowskiego.</p>
+          <p>Prowadzą go bezhabitowe siostry ze Zgromadzenia Sióstr Służebnic Matki Dobrego Pasterza. Schronienie i
+            opiekę znajdują tu kobiety spodziewające się dziecka, będące w trudnej sytuacji życiowej.</p>
+          <p style="font-size:.98rem;color:var(--stone-2)">Pamięć tej ziemi to także rodzina Gorajów, zamordowana przez
+            Niemców za wspieranie partyzantów — upamiętnia ją tablica przed wejściem do kościoła.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLERGY -->
+  <section id="duszpasterze">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Posługa kapłańska</div>
+        <h2>Nasi duszpasterze</h2>
+      </div>
+      <div class="clergy-grid">
+        <div class="priest">
+          <div class="av" aria-hidden="true">W</div>
+          <div>
+            <div class="role">Proboszcz</div>
+            <h3>ks. Wiktor Walocha</h3>
+            <dl>
+              <dt>Urodzony</dt>
+              <dd>1957 (Chroberz)</dd>
+              <dt>Święcenia</dt>
+              <dd>1982</dd>
+              <dt>Mianowany</dt>
+              <dd>1997</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="priest">
+          <div class="av" aria-hidden="true">S</div>
+          <div>
+            <div class="role">Wikariusz</div>
+            <h3>ks. Sylwester Durlik</h3>
+            <dl>
+              <dt>Tytuł</dt>
+              <dd>mgr teologii</dd>
+              <dt>Urodzony</dt>
+              <dd>1990 (Samsonów)</dd>
+              <dt>Święcenia</dt>
+              <dd>2017 · mian. 2020</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-cols">
+        <div class="info-block">
+          <span class="eyebrow">Kaplica filialna</span>
+          <h3>Miedzianka</h3>
+          <p>Kaplica pod wezwaniem św. Barbary, służąca wiernym z północnej części parafii.</p>
+          <span class="tag">pw. św. Barbary</span>
+        </div>
+        <div class="info-block">
+          <span class="eyebrow">Dom zakonny</span>
+          <h3>Siostry Pasterzanki</h3>
+          <p>Dom Samotnej Matki, 26-065 Piekoszów, Wierna nr 7.</p>
+          <span class="tag">tel. 41 366 25 19</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="kontakt">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Zapraszamy</div>
+        <h2>Kontakt z parafią</h2>
+        <div class="contact-line">
+          <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" aria-hidden="true">
+            <path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <div><b>Adres</b><span>26-065 Piekoszów, Ruda Zajączkowska nr 8</span></div>
+        </div>
+        <div class="contact-line">
+          <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" aria-hidden="true">
+            <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L17 12l5 2v4a2 2 0 01-2 2A16 16 0 014 6a2 2 0 011-2z" />
+          </svg>
+          <div><b>Telefon</b><span>41 369 60 57</span></div>
+        </div>
+        <div class="contact-line">
+          <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <div><b>Kancelaria</b><span>po Mszy wieczornej oraz po wcześniejszym uzgodnieniu</span></div>
+        </div>
+        <div class="contact-line">
+          <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" aria-hidden="true">
+            <path d="M3 5h18M5 5v14a2 2 0 002 2h10a2 2 0 002-2V5M9 5V3h6v2" />
+          </svg>
+          <div><b>Przynależność</b><span>Diecezja Kielecka · Dekanat piekoszowski</span></div>
+        </div>
+      </div>
+      <div class="feast">
+        <div class="eyebrow">Odpust parafialny</div>
+        <h3>Najświętszego Serca Pana Jezusa</h3>
+        <p>Piątek po Oktawie Bożego Ciała</p>
+        <p style="margin-top:18px;font-size:.95rem;color:rgba(237,230,214,.65)">Tego dnia cała wspólnota gromadzi się na
+          uroczystej sumie odpustowej ku czci Patrona parafii.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <svg class="heart-mini" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M32 57C17 46 6 37 6 24 6 15 12 9 20 9c5 0 9 3 12 8 3-5 7-8 12-8 8 0 14 6 14 15 0 13-11 22-26 33z"
+        fill="#9E2B25" />
+      <rect x="29.3" y="16" width="5.4" height="24" rx="2" fill="#C9A24B" />
+      <rect x="23" y="24" width="18" height="5" rx="2" fill="#C9A24B" />
+    </svg>
+    Parafia pw. Najświętszego Serca Jezusa w Wiernej<br>
+    26-065 Piekoszów, Ruda Zajączkowska nr 8 · tel. 41 369 60 57<br>
+    <span style="opacity:.7">Diecezja Kielecka</span>
+    <div class="disc">
+      Strona demonstracyjna (projekt koncepcyjny). Dane historyczne, adresowe i o duszpasterzach pochodzą z oficjalnej
+      strony Diecezji Kieleckiej (diecezja.kielce.pl). Porządek Mszy Świętych oraz ogłoszenia są treścią przykładową i
+      nie odzwierciedlają rzeczywistego harmonogramu parafii.
+    </div>
+  </footer>
+
+</body>
+
+</html>
